@@ -1,0 +1,3 @@
+#! /usr/bin/bash
+
+tty|xargs ps -t
