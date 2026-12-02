@@ -1,12 +1,14 @@
 #! /usr/bin/bash
 
+ARG="$1"
+test -z $ARG || cd $ARG
 PATH=/usr/bin:/bin
 DATE=$(date +%Y%m%d_%H%M%S)
 DIR=..
 PROJECT=$(basename $PWD)
 EXCLUDE=$PROJECT/.exclude.txt
 TARGETDIR=/var/backups/code/$PROJECT
-TARGET=$TARGETDIR/${PROJECT}_$DATE.tar.gz
+TARGET=$TARGETDIR/${PROJECT}_$DATE.tar
 
 cd $DIR
 : >$EXCLUDE
@@ -15,4 +17,4 @@ for d in "venv" ".venv" ".git"; do
 done
 
 sudo mkdir -p $TARGETDIR
-sudo tar -C . -X $EXCLUDE -czf $TARGET $PROJECT
+sudo tar -C . -cf $TARGET $PROJECT

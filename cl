@@ -1,6 +1,6 @@
 #! /bin/bash
 
-PATH=$HOME/.local/bin:/usr/bin:/bin
+#PATH=/usr/local/sbin:/usr/bin:/bin
 
 set -e
 

@@ -1,0 +1,6 @@
+while true; do
+  TMPFILE=/tmp/job
+  : >$TMPFILE
+  d $TMPFILE
+  bash $TMPFILE
+done

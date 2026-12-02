@@ -11,6 +11,9 @@ case $CAP in
 1?)
 	echo $STATUS | grep -q "^Discharging$" && sudo hib
 	;;
+8?)
+	echo $STATUS | grep -q "^Charging$" #&& chvt 5
+	;;
 *)
 	date
 	echo "${CAP}%"

@@ -2,4 +2,5 @@
 
 ARG="$1"
 
+clear
 cat >>$ARG
