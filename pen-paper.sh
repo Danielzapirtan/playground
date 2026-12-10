@@ -13,7 +13,7 @@ while IFS= read -rn1 ch; do
         $'\x04')        # Ctrl-D  EOF, stop writing
             break
             ;;
-        $'\n'|$'\r')    # Enter  new line on the sheet
+        $'\011')    # Enter  new line on the sheet
             printf '\n' | tee -a "$out"
             ;;
         [[:print:]])    # printable char write and echo it
