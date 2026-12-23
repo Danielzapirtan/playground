@@ -1,6 +1,6 @@
 #! /bin/bash
 
-PATH=/usr/local/bin:/usr/bin:/bin
+PATH=$HOME/.local/bin:/usr/bin:/bin
 
 set -e
 
@@ -12,5 +12,5 @@ test -d .git/
 rit switch $MAIN
 rit status|grep -q "^Your branch is up to date"
 rit checkout -b $BRANCH
-rit push -u local $BRANCH
+rit push -u origin $BRANCH
 
