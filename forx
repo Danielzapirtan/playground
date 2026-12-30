@@ -1,0 +1,14 @@
+#! /usr/bin/bash
+
+THEY=Danielzapirtan
+WE=antoniudanielzapirtan049-sys
+
+cd $HOME/code/$THEY
+for d in [t-z]*; do
+	echo "Forking $d ..."
+	cd $HOME/code/$THEY/$d
+	if ! rh repo list -L 63|grep -q $WE/$d; then
+	res|rh repo fork --default-branch-only || true
+	fi
+	echo "Forked $d"
+done
